@@ -1,0 +1,36 @@
+{
+  "name": "event_participation_token",
+  "version": "1.0.0",
+  "description": "Event Participation Token (EPT) - Campus Event Participation Credits \u2014 Educational Testnet Prototype",
+  "main": "hardhat.config.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "serve": "http-server frontend -p 8080 -c-1 -a 127.0.0.1"
+  },
+  "keywords": [
+    "erc20",
+    "hardhat",
+    "solidity",
+    "blockchain"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "dotenv": "16.4.7",
+    "ethers": "6.13.5",
+    "hardhat": "2.26.3",
+    "http-server": "14.1.1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.2.0"
+  }
+}

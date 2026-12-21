@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Participation Token (EPT)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">Event Participation Token</span>
+        <h1>Event Participation Token <span class="ticker">EPT</span></h1>
+        <p class="subtitle">Campus Event Participation Credits — Educational Testnet Prototype</p>
+      </div>
+      <div class="wallet-panel">
+        <div class="wallet-actions">
+          <button id="connect" class="btn btn-primary" type="button">Connect MetaMask</button>
+          <button id="disconnect" class="btn btn-outline" type="button" disabled>Disconnect site</button>
+        </div>
+        <p id="wallet" class="wallet-status">Not connected</p>
+        <p class="hint-note">Site disconnect resets UI state only; it does not revoke MetaMask permissions.</p>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Dashboard navigation">
+      <a href="#event-catalog" class="nav-link active">Event Catalog</a>
+      <a href="#issue-credits" class="nav-link">Issue Participation Credits</a>
+      <a href="#wallet-panel" class="nav-link">Wallet</a>
+      <a href="#organizer-budget" class="nav-link">Organizer Budget</a>
+    </nav>
+
+    <div class="disclaimer-banner">
+      <strong>Scope Notice:</strong> Do not represent an EPT transfer as verified event registration or physical attendance. Event names and types are date-free interface labels only.
+    </div>
+
+    <main class="grid-layout">
+      <section id="wallet-panel" class="card card-full">
+        <div class="card-header">
+          <h2>Token Overview &amp; Wallet Balance</h2>
+          <span class="tag">Roles: Event Treasury • Participant • Event Organizer (Delegate)</span>
+        </div>
+        <p id="metrics" class="metrics-bar">Connect MetaMask to read EPT name, symbol, total supply, and balance.</p>
+        <div class="stat-grid">
+          <div class="stat-box"><span class="stat-label">Token</span><strong id="stat-token">—</strong></div>
+          <div class="stat-box"><span class="stat-label">Fixed Supply</span><strong id="stat-supply">—</strong></div>
+          <div class="stat-box"><span class="stat-label">Connected Balance</span><strong id="stat-balance">—</strong></div>
+          <div class="stat-box"><span class="stat-label">Deployed Treasury</span><strong id="stat-treasury" class="mono-small">—</strong></div>
+        </div>
+      </section>
+
+      <section id="event-catalog" class="card card-full">
+        <h2>Date-Free Event Catalog & Participation Preview</h2>
+        <p class="section-desc">Filter illustrative campus events by type, pick an event, enter participant wallet and EPT amount, and view receipts in the feed.</p>
+        <div id="type-filters" class="filter-row"></div>
+        <div id="feature-tiles" class="feature-tiles"></div>
+        
+        <div id="feature-receipt-card" class="result-box hidden"></div>
+      </section>
+
+      <section id="issue-credits" class="card">
+        <h2>Direct Token Actions &amp; Balance Lookup</h2>
+        <p class="section-desc">Use Recipient / Spender for balance checks, direct transfers, and approvals.</p>
+        <div class="form-grid">
+          <label for="target">Recipient / Spender Address
+            <input id="target" placeholder="0x... (recipient or spender)">
+          </label>
+          <label for="amount">Amount (EPT)
+            <input id="amount" inputmode="decimal" placeholder="e.g. 10 or 100">
+          </label>
+        </div>
+        <div class="preview-card">
+          <h3>Award Preview (Campus Event: <span id="selected-item-label">—</span>)</h3>
+          <dl class="preview-list">
+            <div><dt>Selected Label (Interface-Only)</dt><dd id="prev-label">—</dd></div>
+            <div><dt>Recipient</dt><dd id="prev-recipient" class="mono-small">—</dd></div>
+            <div><dt>Amount</dt><dd id="prev-amount">0 EPT</dd></div>
+          </dl>
+          <div class="btn-row">
+            <button id="preview-btn" class="btn btn-accent" type="button" disabled>Preview Award</button>
+            <button id="send" class="btn btn-primary" type="button" disabled>Transfer</button>
+            <button id="balance" class="btn btn-outline" type="button" disabled>Check balance</button>
+          </div>
+          <div id="confirm-panel" class="confirm-panel hidden" aria-live="polite">
+            <p id="confirm-summary"></p>
+            <div class="btn-row">
+              <button id="confirm-send" class="btn btn-primary" type="button">Confirm &amp; Issue EPT</button>
+              <button id="cancel-send" class="btn btn-outline" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="organizer-budget" class="card">
+        <h2>Delegated Allowance Controls</h2>
+        <p class="section-desc">Treasury sets an allowance for a delegate via <strong>Approve</strong>. The delegate enters the Treasury address below as <strong>Owner</strong> and final recipient above.</p>
+        <div class="form-grid">
+          <label for="owner">Owner (for delegated actions &amp; allowance lookup)
+            <input id="owner" placeholder="0x... (owner / treasury address)">
+          </label>
+        </div>
+        <div class="approval-notice" id="action-preview">
+          Enter target/spender and amount to review before signing. <strong>Revoke approval</strong> sets allowance to <code>0 EPT</code>.
+        </div>
+        <div class="btn-row" style="margin-top: 12px;">
+          <button id="approve" class="btn btn-accent" type="button" disabled>Approve</button>
+          <button id="allowance" class="btn btn-outline" type="button" disabled>Check allowance</button>
+          <button id="spend" class="btn btn-primary" type="button" disabled>Transfer from owner</button>
+          <button id="revoke" class="btn btn-danger" type="button" disabled>Revoke approval</button>
+        </div>
+      </section>
+
+      <section class="card card-full">
+        <h2>Transaction Status &amp; Session Receipt Feed</h2>
+        <p id="status" class="status-banner" role="status" aria-live="polite">Ready. Connect MetaMask to begin.</p>
+        <ul id="history" class="history-list"></ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
